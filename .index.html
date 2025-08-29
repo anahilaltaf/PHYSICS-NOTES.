@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Class 9 Physics — Chapters 1-3 (Enhanced)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ========== KEEP THE ORIGINAL THEME / COLORS ========== */
+    *{box-sizing:border-box;margin:0;padding:0;font-family:'Poppins',sans-serif}
+    body{
+      background: linear-gradient(135deg,#6e45e2,#88d3ce);
+      min-height:100vh;color:#fff;
+      -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+    }
+    header{
+      padding:28px 20px;background:rgba(0,0,0,0.22);backdrop-filter:blur(6px);
+      box-shadow:0 6px 18px rgba(0,0,0,0.25);animation:slideDown .9s ease;text-align:center;
+    }
+    header h1{font-size:28px;letter-spacing:1px}
+    header p{opacity:.95;margin-top:6px;color:#f3f7fb;font-size:14px}
+    .container{max-width:1100px;margin:34px auto;padding:0 18px}
+    .chapters{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+    .card{
+      background:linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03));
+      border-radius:14px;padding:18px;box-shadow:0 8px 30px rgba(0,0,0,0.22);
+      cursor:pointer;transition:transform .28s ease,box-shadow .28s ease;
+      border:1px solid rgba(255,255,255,0.06);
+    }
+    .card:hover{transform:translateY(-6px) scale(1.02);box-shadow:0 14px 40px rgba(0,0,0,0.28)}
+    .card h2{font-size:20px;margin-bottom:8px}
+    .card p{color:rgba(255,255,255,0.9);font-size:13.5px;line-height:1.35}
+
+    /* popup (same style) */
+    .popup{display:none;position:fixed;inset:0;justify-content:center;align-items:flex-start;padding:40px;background:linear-gradient(rgba(3,6,20,0.55),rgba(3,6,20,0.65));z-index:60;overflow:auto}
+    .popup-inner{background:#fff;color:#111;width:94%;max-width:1000px;border-radius:12px;padding:16px 18px 28px;box-shadow:0 20px 60px rgba(0,0,0,.5);animation:zoomIn .32s ease}
+    .topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+    .topbar h3{color:#111;font-size:20px}
+    .close-btn{background:#ff4b5c;color:#fff;border:none;padding:8px 12px;border-radius:8px;cursor:pointer}
+
+    /* new: tabs inside popup */
+    .tabs{display:flex;gap:8px;border-bottom:1px solid #eee;padding-bottom:10px;margin-bottom:12px}
+    .tab-btn{background:transparent;border:0;padding:8px 12px;border-radius:8px;cursor:pointer;font-weight:600;color:#444}
+    .tab-btn.active{background:linear-gradient(90deg,#f3f7ff,#eef6ff);color:#0b1220;box-shadow:0 6px 20px rgba(99,102,241,0.06)}
+    .content-area{padding-top:8px}
+    .note-section h4{font-size:18px;color:#222;margin-top:12px}
+    .note-section p, .note-section li{color:#333;font-size:15px;line-height:1.6}
+    .diagram{max-width:100%;border-radius:8px;margin:12px 0;box-shadow:0 8px 30px rgba(0,0,0,0.12)}
+    .qa{margin-top:14px}
+    .mcq{background:#f6f9ff;padding:10px;border-radius:10px;margin:10px 0;border-left:4px solid #6e45e2}
+    .mcq p{margin-bottom:8px;color:#111}
+    .ansbtn{background:#6e45e2;color:#fff;padding:6px 10px;border-radius:8px;border:0;cursor:pointer;font-weight:700}
+    .answer{display:none;margin-top:8px;background:#eef2ff;padding:10px;border-radius:8px;color:#0b1220}
+    .practice-list{margin-top:10px}
+    .practice-list li{margin:10px 0;color:#222}
+    .reveal{color:#0b1220;background:#f0fdfc;padding:10px;border-radius:8px;border-left:4px solid #06b6d4}
+    .past-item{background:#fff6f9;border:1px solid #ffe2ee;padding:10px;border-radius:8px;margin:8px 0;color:#3b0b1a}
+    footer{opacity:.95;text-align:center;margin:26px 0;color:#f8fafc}
+
+    /* small helper styles */
+    .small-muted{font-size:13px;color:#666;margin-top:6px}
+    .pill{display:inline-block;padding:6px 8px;border-radius:999px;background:#eef2ff;color:#0b1220;font-weight:700;margin-right:8px}
+
+    /* responsive notes view */
+    @media (max-width:820px){ .popup-inner{padding:12px} header h1{font-size:20px} .card h2{font-size:18px} }
+
+    /* animations */
+    @keyframes slideDown{from{transform:translateY(-60px);opacity:0}to{transform:translateY(0);opacity:1}}
+    @keyframes zoomIn{from{transform:scale(.9);opacity:0}to{transform:scale(1);opacity:1}}
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>📘 Class 9 Physics — FBISE (Chapters 1–3)</h1>
+    <p>Tap a chapter card to open full notes, many MCQs, sample problems, important question guesses, and past-paper bank — answers reveal on click.</p>
+  </header>
+
+  <div class="container">
+    <div class="chapters">
+      <div class="card" onclick="openPopup('ch1')">
+        <h2>Chapter 1 — Physical Quantities & Measurement</h2>
+        <p>Base & derived quantities, SI units, measuring instruments, errors, precision & accuracy, practical tips for experiments.</p>
+      </div>
+
+      <div class="card" onclick="openPopup('ch2')">
+        <h2>Chapter 2 — Kinematics (Motion)</h2>
+        <p>Distance/displacement, speed/velocity, acceleration, equations of motion, v–t graphs, and many solved problems.</p>
+      </div>
+
+      <div class="card" onclick="openPopup('ch3')">
+        <h2>Chapter 3 — Dynamics (Forces & Newton's Laws)</h2>
+        <p>Force, Newton's laws, friction, momentum, impulse, work & energy basics with practice bank.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== CHAPTER POPUP TEMPLATE ========== -->
+  <!-- CHAPTER 1 -->
+  <div id="ch1" class="popup" aria-hidden="true">
+    <div class="popup-inner" role="dialog" aria-modal="true" aria-labelledby="ch1-title">
+      <div class="topbar">
+        <h3 id="ch1-title">Chapter 1 — Physical Quantities & Measurement</h3>
+        <div>
+          <button class="pill">Ch 1</button>
+          <button class="close-btn" onclick="closePopup('ch1')">Close</button>
+        </div>
+      </div>
+
+      <!-- tabs -->
+      <div class="tabs" id="tabs-ch1">
+        <button class="tab-btn active" data-tab="notes">Notes</button>
+        <button class="tab-btn" data-tab="practice">Practice</button>
+        <button class="tab-btn" data-tab="important">Important (Guess)</button>
+        <button class="tab-btn" data-tab="past">Past Papers</button>
+      </div>
+
+      <div class="content-area">
+        <!-- NOTES -->
+        <div class="note-section tab-content" data-content="notes">
+          <h4>Overview & Definitions</h4>
+          <p><b>Physical quantity:</b> A property that can be measured and expressed as a number and unit (e.g., length, mass, time).</p>
+
+          <h4>Base & Derived Quantities</h4>
+          <p>Base quantities (SI): length (m), mass (kg), time (s), electric current (A), temperature (K), amount (mol), luminous intensity (cd).</p>
+          <p>Derived: area (m²), volume (m³), speed (m/s), acceleration (m/s²), force (N).</p>
+
+          <h4>Precision, Accuracy & Errors</h4>
+          <p><b>Accuracy:</b> How close the measured value is to the true value.<br>
+             <b>Precision:</b> How close repeated measurements are to each other.<br>
+             <b>Systematic error:</b> e.g., zero error, calibration; <b>Random error:</b> small unpredictable variations; <b>Gross error:</b> mistake (bad reading).</p>
+
+          <h4>Measuring Instruments — Quick Notes</h4>
+          <ul>
+            <li><b>Vernier caliper:</b> Measures external/internal dimensions and depth; reading = main scale + vernier scale.</li>
+            <li><b>Micrometer screw gauge:</b> Measures small thicknesses — high precision (use thimble & sleeve readings).</li>
+            <li><b>Stopwatch:</b> Useful for reaction-time-aware measurements; combine repeated trials and take average.</li>
+          </ul>
+
+          <h4>Practical Tips for Lab</h4>
+          <ul>
+            <li>Always note instrument least count and estimate one extra digit.</li>
+            <li>Take at least three readings and compute average; report uncertainty.</li>
+            <li>Check for zero error before using a vernier or micrometer.</li>
+          </ul>
+
+          <!-- simple inline SVG diagram (no external images) -->
+          <h4>Vernier Diagram (readings)</h4>
+          <div style="background:#f8fafc;padding:12px;border-radius:8px;">
+            <svg width="100%" viewBox="0 0 800 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Vernier caliper diagram">
+              <rect x="0" y="30" width="760" height="30" fill="#dbeafe" rx="6"/>
+              <rect x="260" y="18" width="220" height="64" fill="#bfdbfe" rx="6"/>
+              <text x="30" y="22" fill="#0f172a" font-size="14">Main scale</text>
+              <text x="300" y="40" fill="#0f172a" font-size="14">Vernier scale</text>
+              <line x1="260" y1="18" x2="260" y2="82" stroke="#0b1220" stroke-width="2"/>
+              <line x1="480" y1="18" x2="480" y2="82" stroke="#0b1220" stroke-width="2"/>
+            </svg>
+            <div class="small-muted">Figure: simplified vernier schematic (read left to right)</div>
+          </div>
+        </div>
+
+        <!-- PRACTICE -->
+        <div class="tab-content" data-content="practice" style="display:none">
+          <div class="qa">
+            <h4>MCQs (Expanded) — Chapter 1</h4>
+
+            <!-- MCQ list -->
+            <div class="mcq">
+              <p><b>Q1.</b> Which of the following has SI base unit of kilogram?</p>
+              <p>(A) Force &nbsp; (B) Mass &nbsp; (C) Pressure &nbsp; (D) Energy</p>
+              <button class="ansbtn" onclick="toggleAnswer('ch1-m1')">Show Answer</button>
+              <div id="ch1-m1" class="answer">Answer: (B) Mass — SI base unit kilogram (kg).</div>
+            </div>
+
+            <div class="mcq">
+              <p><b>Q2.</b> The derived unit of force (Newton) is expressed as:</p>
+              <p>(A) kg·m/s² &nbsp; (B) kg·m²/s &nbsp; (C) J/s &nbsp; (D) kg/m·s</p>
+              <button class="ansbtn" onclick="toggleAnswer('ch1-m2')">Show Answer</button>
+              <div id="ch1-m2" class="answer">Answer: (A) kg·m/s².</div>
+            </div>
+
+            <div class="mcq">
+              <p><b>Q3.</b> Least count of micrometer is often:</p>
+              <p>(A) 1 mm &nbsp; (B) 0.5 mm &nbsp; (C) 0.01 mm &nbsp; (D) 0.1 mm</p>
+              <button class="ansbtn" onclick="toggleAnswer('ch1-m3')">Show Answer</button>
+              <div id="ch1-m3" class="answer">Answer: (C) 0.01 mm (commonly 0.01 mm or 0.001 cm).</div>
+            </div>
+
+            <div class="mcq">
+              <p><b>Q4.</b> A measurement quoted as 2.50 ± 0.02 m indicates:</p>
+              <p>(A) Accuracy only &nbsp; (B) Precision only &nbsp; (C) Value and uncertainty &nbsp; (D) An error</p>
+              <button class="ansbtn" onclick="toggleAnswer('ch1-m4')">Show Answer</button>
+              <div id="ch1-m4" class="answer">Answer: (C) Value and uncertainty.</div>
+            </div>
+
+            <h4 style="margin-top:12px">Short & Long Questions (with model answers)</h4>
+            <ol class="practice-list">
+              <li>
+                <b>Q:</b> Explain how you would use a vernier caliper to measure external diameter of a small cylinder. <br>
+                <button class="ansbtn" onclick="toggleAnswer('ch1-s1')">Show Answer</button>
+                <div id="ch1-s1" class="answer"><div class="reveal"><b>Model:</b> Clean jaws, zero-check, place cylinder between jaws, close gently, read main scale before zero and add vernier reading. Take three readings and average.</div></div>
+              </li>
+
+              <li>
+                <b>Q (5 marks):</b> Describe systematic and random errors, give one way to reduce each. <br>
+                <button class="ansbtn" onclick="toggleAnswer('ch1-s2')">Show Answer</button>
+                <div id="ch1-s2" class="answer"><div class="reveal"><b>Model:</b> Systematic errors are reproducible biases (e.g., zero error)—reduce by calibration. Random errors are unpredictable variations—reduce by repeated trials and averaging.</div></div>
+              </li>
+
+              <li>
+                <b>Numerical (Solved):</b> Vernier reading example — main scale reading = 2.3 cm, vernier division matching = 7 (each vernier = 0.01 cm). Find measured length. <br>
+                <button class="ansbtn" onclick="toggleAnswer('ch1-n1')">Show Answer</button>
+                <div id="ch1-n1" class="answer"><div class="reveal"><b>Solution:</b> Length = main + vernier = 2.30 + 7×0.01 = 2.30 + 0.07 = 2.37 cm.</div></div>
+              </li>
+            </ol>
+          </div>
+        </div>
+
+        <!-- IMPORTANT / GUESS -->
+        <div class="tab-content" data-content="important" style="display:none">
+          <h4>Important Questions — High-probability (Exam Guess)</h4>
+          <ul>
+            <li>Explain difference between accuracy and precision with examples. (3 marks)</li>
+            <li>Describe how to measure small thickness using micrometer with labeled diagram. (5 marks)</li>
+            <li>Give two systematic errors and how to remove them. (3 marks)</li>
+            <li>Sample numerical: Vernier/micrometer reading & simple conversion problem. (5 marks)</li>
+          </ul>
+          <div class="small-muted">These questions often appear in past papers; practice these thoroughly.</div>
+        </div>
+
+        <!-- PAST PAPERS -->
+        <div class="tab-content" data-content="past" style="display:none">
+          <h4>Past-Papers Bank (Selected recent questions)</h4>
+          <div class="past-item"><b>2019 (Sample):</b> Describe how to find zero error of a vernier caliper and correct reading if zero error = +0.02 cm. (Short)</div>
+          <div class="past-item"><b>2020 (Sample):</b> A micrometer shows 5.62 mm. If thickness of object is measured incorrectly with zero error -0.01 mm, find true thickness. (Numerical)</div>
+          <div class="past-item"><b>2021 (Sample):</b> What is meant by SI unit? Give examples of three base units. (Theory)</div>
+          <div class="past-item"><b>2022 (Sample):</b> Long question: Explain systematic and random errors and describe methods to reduce them. (5 marks)</div>
+
+          <h4 style="margin-top:10px">How to use past questions</h4>
+          <ol>
+            <li>Mark 'Important' ones and memorize key steps or diagrams.</li>
+            <li>Practice a few numericals under time limit (10–12 minutes each).</li>
+            <li>Write short model answers and compare with model solutions (use our 'Show Answer' to self-test).</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHAPTER 2 -->
+  <div id="ch2" class="popup" aria-hidden="true">
+    <div class="popup-inner">
+      <div class="topbar">
+        <h3>Chapter 2 — Kinematics (Motion)</h3>
+        <div>
+          <button class="pill">Ch 2</button>
+          <button class="close-btn" onclick="closePopup('ch2')">Close</button>
+        </div>
+      </div>
+
+      <div class="tabs" id="tabs-ch2">
+        <button class="tab-btn active" data-tab="notes">Notes</button>
+        <button class="tab-btn" data-tab="practice">Practice</button>
+        <button class="tab-btn" data-tab="important">Important (Guess)</button>
+        <button class="tab-btn" data-tab="past">Past Papers</button>
+      </div>
+
+      <div class="content-area">
+        <div class="note-section tab-content" data-content="notes">
+          <h4>Key Concepts</h4>
+          <p>Kinematics describes motion without causes. Important: scalar vs vector, sign conventions, and careful units.</p>
+
+          <h4>Equations (u = initial, v = final, a = acceleration, s = displacement, t = time)</h4>
+          <ul>
+            <li>v = u + at</li>
+            <li>s = ut + ½at²</li>
+            <li>v² = u² + 2as</li>
+          </ul>
+
+          <h4>Velocity-Time Graphs</h4>
+          <p>Area under v-t = displacement. Slope = acceleration. Use rectangles/triangles to compute area for piecewise motion.</p>
+
+          <!-- v-t inline SVG -->
+          <h4>v–t Graph (Example)</h4>
+          <div style="background:#f8fafc;padding:12px;border-radius:8px;">
+            <svg viewBox="0 0 400 180" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="velocity time graph">
+              <rect width="100%" height="100%" fill="#fff" rx="6"/>
+              <polyline points="40,140 120,80 220,80 300,40" fill="none" stroke="#1e3a8a" stroke-width="3"/>
+              <line x1="40" y1="140" x2="360" y2="140" stroke="#0f172a" stroke-width="1"/>
+              <line x1="40" y1="20" x2="40" y2="160" stroke="#0f172a" stroke-width="1"/>
+            </svg>
+            <div class="small-muted">Interpretation: area under segments gives displacement for each period.</div>
+          </div>
+        </div>
+
+        <div class="tab-content" data-content="practice" style="display:none">
+          <h4>MCQs & Problems — Chapter 2</h4>
+
+          <div class="mcq">
+            <p><b>Q1.</b> An object moves 30 m east then 50 m west. Its displacement is:</p>
+            <p>(A) 80 m west &nbsp; (B) 20 m west &nbsp; (C) 20 m east &nbsp; (D) 80 m east</p>
+            <button class="ansbtn" onclick="toggleAnswer('ch2-m1')">Show Answer</button>
+            <div id="ch2-m1" class="answer">Answer: (B) 20 m west (net = 50 west - 30 east = 20 west).</div>
+          </div>
+
+          <div class="mcq">
+            <p><b>Q2.</b> A particle starts from rest and accelerates at 3 m/s² for 4 s. Distance covered is:</p>
+            <p>(A) 24 m &nbsp; (B) 12 m &nbsp; (C) 6 m &nbsp; (D) 48 m</p>
+            <button class="ansbtn" onclick="toggleAnswer('ch2-m2')">Show Answer</button>
+            <div id="ch2-m2" class="answer">Answer: (A) s = ½ a t² = 0.5×3×16 = 24 m.</div>
+          </div>
+
+          <h4 style="margin-top:10px">Solved Problems</h4>
+          <ol class="practice-list">
+            <li>
+              <b>Q:</b> A car with initial speed 20 m/s slows down at 2 m/s² for 5 s. Find final speed and distance covered. <br>
+              <button class="ansbtn" onclick="toggleAnswer('ch2-s1')">Show Answer</button>
+              <div id="ch2-s1" class="answer"><div class="reveal"><b>Solution:</b> v = u + at = 20 + (-2)×5 = 10 m/s. s = ut + ½at² = 20×5 + 0.5×(-2)×25 = 100 - 25 = 75 m.</div></div>
+            </li>
+
+            <li>
+              <b>Q:</b> Draw v–t graph for motion: 0–4 s accelerating at 2 m/s² from rest; 4–7 s constant velocity; 7–9 s decelerating uniformly to rest. <br>
+              <button class="ansbtn" onclick="toggleAnswer('ch2-s2')">Show Answer</button>
+              <div id="ch2-s2" class="answer"><div class="reveal"><b>Hint/Model:</b> v increases linearly to v=8 m/s at t=4, flat between 4–7 at 8 m/s, then decreases to 0 at t=9. Area calculation yields total displacement.</div></div>
+            </li>
+
+            <li>
+              <b>Q (5 marks):</b> State and derive v = u + at and s = ut + ½at² (simple derivation). <br>
+              <button class="ansbtn" onclick="toggleAnswer('ch2-s3')">Show Answer</button>
+              <div id="ch2-s3" class="answer"><div class="reveal"><b>Model:</b> From definition a = (v - u)/t → v = u + at. For s, average velocity = (u+v)/2; s = average velocity × t = (u + (u+at))/2 × t = ut + ½at².</div></div>
+            </li>
+          </ol>
+        </div>
+
+        <div class="tab-content" data-content="important" style="display:none">
+          <h4>Important Questions — High-probability</h4>
+          <ul>
+            <li>Numerical: A body moves under constant acceleration — find s given u, a, t. (Practice 3 numericals)</li>
+            <li>Explain difference between speed and velocity and give examples. (Short)</li>
+            <li>Describe v–t graph and how to get displacement (area) and acceleration (slope). (5 marks)</li>
+          </ul>
+        </div>
+
+        <div class="tab-content" data-content="past" style="display:none">
+          <h4>Past Paper Questions — Chapter 2 (selected)</h4>
+          <div class="past-item"><b>2018:</b> A stone dropped from rest — find velocity after t seconds and distance fallen in t seconds (derive equations). (Numerical)</div>
+          <div class="past-item"><b>2019:</b> Motion with constant acceleration — given v and u, find displacement. (Short numerical)</div>
+          <div class="past-item"><b>2022:</b> Graph question: read displacement/time or velocity/time graph and answer (multi-part).</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHAPTER 3 -->
+  <div id="ch3" class="popup" aria-hidden="true">
+    <div class="popup-inner">
+      <div class="topbar">
+        <h3>Chapter 3 — Dynamics (Forces & Newton's Laws)</h3>
+        <div>
+          <button class="pill">Ch 3</button>
+          <button class="close-btn" onclick="closePopup('ch3')">Close</button>
+        </div>
+      </div>
+
+      <div class="tabs" id="tabs-ch3">
+        <button class="tab-btn active" data-tab="notes">Notes</button>
+        <button class="tab-btn" data-tab="practice">Practice</button>
+        <button class="tab-btn" data-tab="important">Important (Guess)</button>
+        <button class="tab-btn" data-tab="past">Past Papers</button>
+      </div>
+
+      <div class="content-area">
+        <div class="note-section tab-content" data-content="notes">
+          <h4>Basic Definitions</h4>
+          <p><b>Force:</b> A vector that can change motion; SI unit Newton (N).</p>
+
+          <h4>Newton's Laws</h4>
+          <p><b>1st:</b> Inertia — tendency to resist change of motion. <b>2nd:</b> F = ma. <b>3rd:</b> Action & reaction equal and opposite.</p>
+
+          <h4>Friction</h4>
+          <p>Static friction prevents motion until threshold; kinetic friction acts during sliding. Friction depends on normal force and surface roughness. Use μ to represent coefficient (F_friction ≤ μN).</p>
+
+          <h4>Momentum & Impulse</h4>
+          <p>Momentum p = m v; impulse J = F Δt = Δp.</p>
+
+          <h4>Work & Energy (intro)</h4>
+          <p>Work W = F · s (component along displacement). Kinetic energy KE = ½mv². Energy conservation often used in problems.</p>
+
+          <!-- Newton inline SVG -->
+          <div style="background:#f8fafc;padding:12px;border-radius:8px;">
+            <svg viewBox="0 0 600 140" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="force on block diagram">
+              <rect width="100%" height="100%" fill="#fff" rx="6"/>
+              <rect x="60" y="58" width="120" height="40" fill="#fef3c7" stroke="#f59e0b"/>
+              <text x="90" y="85" fill="#92400e" font-size="14">Block (m)</text>
+              <line x1="200" y1="78" x2="340" y2="78" stroke="#ef4444" stroke-width="6" marker-end="url(#arrow)"/>
+              <text x="210" y="70" fill="#661010" font-size="13">Applied Force F →</text>
+              <defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#ef4444"/></marker></defs>
+            </svg>
+          </div>
+        </div>
+
+        <div class="tab-content" data-content="practice" style="display:none">
+          <h4>MCQs & Practice — Chapter 3</h4>
+
+          <div class="mcq">
+            <p><b>Q1.</b> Newton's second law can be written as:</p>
+            <p>(A) p = mv &nbsp; (B) F = ma &nbsp; (C) v = u + at &nbsp; (D) W = mg</p>
+            <button class="ansbtn" onclick="toggleAnswer('ch3-m1')">Show Answer</button>
+            <div id="ch3-m1" class="answer">Answer: (B) F = ma.</div>
+          </div>
+
+          <div class="mcq">
+            <p><b>Q2.</b> When a heavy box is at rest on a rough floor, which force prevents it from moving when a small horizontal push is applied?</p>
+            <p>(A) kinetic friction &nbsp; (B) applied force &nbsp; (C) static friction &nbsp; (D) normal force</p>
+            <button class="ansbtn" onclick="toggleAnswer('ch3-m2')">Show Answer</button>
+            <div id="ch3-m2" class="answer">Answer: (C) static friction (it adjusts up to a limit).</div>
+          </div>
+
+          <h4 style="margin-top:10px">Solved Problems</h4>
+          <ol class="practice-list">
+            <li>
+              <b>Q:</b> A 4 kg mass experiences net force 12 N. Find acceleration. <br>
+              <button class="ansbtn" onclick="toggleAnswer('ch3-s1')">Show Answer</button>
+              <div id="ch3-s1" class="answer"><div class="reveal"><b>Solution:</b> a = F/m = 12/4 = 3 m/s².</div></div>
+            </li>
+
+            <li>
+              <b>Q:</b> A ball of mass 0.5 kg moving at 6 m/s strikes a wall and rebounds at 4 m/s (opposite direction). Find impulse provided by wall (magnitude). <br>
+              <button class="ansbtn" onclick="toggleAnswer('ch3-s2')">Show Answer</button>
+              <div id="ch3-s2" class="answer"><div class="reveal"><b>Solution:</b> p_initial = 0.5×6 = 3 kg·m/s; p_final = 0.5×(-4) = -2 kg·m/s; Δp = -2 - 3 = -5 → impulse magnitude 5 kg·m/s.</div></div>
+            </li>
+
+            <li>
+              <b>Q (5 marks):</b> State Newton's three laws with one simple example each. <br>
+              <button class="ansbtn" onclick="toggleAnswer('ch3-s3')">Show Answer</button>
+              <div id="ch3-s3" class="answer"><div class="reveal"><b>Model:</b> 1) Inertia — book stays on table; 2) F = ma — pushing trolley; 3) Action-reaction — rocket exhaust & upward thrust.</div></div>
+            </li>
+          </ol>
+        </div>
+
+        <div class="tab-content" data-content="important" style="display:none">
+          <h4>Important Questions — High-probability</h4>
+          <ul>
+            <li>Explain static vs kinetic friction with examples and formula for limiting static friction. (4 marks)</li>
+            <li>Impulse-momentum problem — typical 1–2 short numericals. (Practice 4 numericals)</li>
+            <li>Newton's laws descriptive question with everyday examples (full marks if examples are clear). (5 marks)</li>
+          </ul>
+        </div>
+
+        <div class="tab-content" data-content="past" style="display:none">
+          <h4>Past Paper Questions — Chapter 3</h4>
+          <div class="past-item"><b>2017:</b> A 2 kg body is acted on by a net force of 6 N; calculate acceleration and velocity after 4 s from rest. (Numerical)</div>
+          <div class="past-item"><b>2020:</b> Explain static & kinetic friction and write one method to reduce friction. (Theory)</div>
+          <div class="past-item"><b>2023:</b> A bullet strikes and sticks to a block — conservation of momentum question (collision). (Numerical)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>Made with ❤️ — MSkillora enhanced notes: Chapters 1–3 • Use 'Important' tab for exam-guess • 'Past Papers' tab collects likely exam questions</footer>
+
+  <script>
+    /* ======= Popup open/close ======= */
+    function openPopup(id){
+      const p = document.getElementById(id);
+      if(!p) return;
+      // hide all popups first
+      document.querySelectorAll('.popup').forEach(pp => { pp.style.display = 'none'; pp.setAttribute('aria-hidden','true'); });
+      p.style.display = 'flex';
+      p.setAttribute('aria-hidden','false');
+      // reset tabs to show Notes by default
+      const tabs = p.querySelectorAll('.tab-btn');
+      tabs.forEach(btn => btn.classList.remove('active'));
+      const first = p.querySelector('.tab-btn[data-tab="notes"]');
+      if(first) first.classList.add('active');
+      // show/hide tab contents
+      const contents = p.querySelectorAll('.tab-content');
+      contents.forEach(c => c.style.display = (c.getAttribute('data-content') === 'notes') ? '' : 'none');
+      // scroll to top of popup-inner
+      const inner = p.querySelector('.popup-inner');
+      if(inner) inner.scrollTop = 0;
+    }
+    function closePopup(id){
+      const p = document.getElementById(id);
+      if(p){ p.style.display = 'none'; p.setAttribute('aria-hidden','true'); }
+    }
+
+    /* ======= Tab switching logic for each popup ======= */
+    document.querySelectorAll('.tabs').forEach(tabbar => {
+      tabbar.addEventListener('click', (e) => {
+        const btn = e.target.closest('.tab-btn');
+        if(!btn) return;
+        const chosen = btn.getAttribute('data-tab');
+        // set active class on buttons
+        tabbar.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        // find parent popup-inner and toggle contents
+        const popupInner = tabbar.closest('.popup-inner');
+        if(!popupInner) return;
+        popupInner.querySelectorAll('.tab-content').forEach(c => {
+          c.style.display = (c.getAttribute('data-content') === chosen) ? '' : 'none';
+        });
+        // scroll to top when tab changes
+        popupInner.scrollTop = 0;
+      });
+    });
+
+    /* ======= Toggle answers ======= */
+    function toggleAnswer(id){
+      const el = document.getElementById(id);
+      if(!el) return;
+      el.style.display = (el.style.display === 'block') ? 'none' : 'block';
+      if(el.style.display === 'block') el.scrollIntoView({behavior:'smooth',block:'center'});
+    }
+
+    /* ======= Close on ESC key ======= */
+    document.addEventListener('keydown', (e) => {
+      if(e.key === 'Escape') document.querySelectorAll('.popup').forEach(p => { p.style.display = 'none'; p.setAttribute('aria-hidden','true'); });
+    });
+
+    /* ======= Click outside to close ======= */
+    document.querySelectorAll('.popup').forEach(popup => {
+      popup.addEventListener('click', (ev) => {
+        if(ev.target === popup) popup.style.display = 'none';
+      });
+    });
+  </script>
+</body>
+</html>
